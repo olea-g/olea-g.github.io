@@ -144,11 +144,11 @@
   .behind h2 { color: #fff8ea; }
   .behind .eyebrow { color: #e8c98f; }
   .behind .lead { color: #e9d6b3; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 34px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 34px; }
   .stat { border: 1px solid rgba(255,248,234,.18); border-radius: 16px; padding: 16px 18px; background: rgba(255,248,234,.05); }
   .stat b { display: block; font-family: "Paytone One", sans-serif; font-weight: 400; font-size: 2rem; line-height: 1.1; color: var(--gold); }
   .stat span { font-size: .92rem; color: #e9d6b3; }
-  .notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 32px; margin: 0; padding: 0; list-style: none; }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 32px; margin: 0; padding: 0; list-style: none; }
   .notes li { padding-left: 18px; position: relative; color: #f3e4c6; }
   .notes li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--grass); }
   .notes strong { color: #fff8ea; }
@@ -163,7 +163,8 @@
   @media (max-width: 860px) {
     .steps { grid-template-columns: repeat(2, 1fr); }
     .features { grid-template-columns: repeat(2, 1fr); }
-    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .notes { grid-template-columns: 1fr; }
     .shots { grid-auto-columns: 46%; }
   }
   @media (max-width: 620px) {
@@ -173,7 +174,7 @@
     .mascot { width: 230px; }
     .app-row img { width: 72px; height: 72px; border-radius: 17px; }
     section { padding: 48px 0; }
-    .steps, .features, .notes { grid-template-columns: 1fr; }
+    .steps, .features, .notes, .stats { grid-template-columns: 1fr; }
     .shots { grid-auto-columns: 70%; }
   }
 </style>
@@ -286,24 +287,20 @@
 <section class="behind" id="behind">
   <div class="wrap">
     <p class="eyebrow">Behind the game</p>
-    <h2>Designed and produced as a solo project</h2>
-    <p class="lead">Cropi was built from concept to a working iOS build by a one-person studio, using Unity and AI-assisted development. The product decisions were driven by playtests and measured data.</p>
+    <h2>A solo project</h2>
+    <p class="lead">Cropi was designed and produced from concept to a working iOS build by a one-person studio, with every decision guided by playtests and measured data.</p>
     <div class="stats">
       <div class="stat"><b>100</b><span>levels on a designed difficulty curve</span></div>
       <div class="stat"><b>1.5–2.5</b><span>minutes per level, measured by a playtest bot</span></div>
-      <div class="stat"><b>60 fps</b><span>validated on a real iPhone</span></div>
       <div class="stat"><b>2</b><span>languages, English and Turkish</span></div>
     </div>
     <ul class="notes">
-      <li><strong>Data-driven pacing.</strong> An automated bot plays every level like a good player and records its length and how often the parking area fills up. The results set the pacing and flagged levels that were too hard.</li>
-      <li><strong>Playtest feedback.</strong> Real players' notes became changes. For example, the first Hard level was softened after testers kept failing it, and the Fill booster got an animation so its effect is visible.</li>
-      <li><strong>Difficulty design.</strong> Difficulty is tuned by reducing the number of ways a level can be solved: extra colors, fruit order and board density, rather than just bigger boards.</li>
-      <li><strong>Economy and retention.</strong> Coins, lives, booster packs, opt-in rewarded ads and a weekly league with a global reset time.</li>
-      <li><strong>Player safety.</strong> A neutral age screen, a parental gate for under-13 players before real-money purchases, and a privacy policy written for KVKK and GDPR.</li>
-      <li><strong>Launch readiness.</strong> Bilingual App Store listing, support and privacy pages, and a level database kept in a spreadsheet.</li>
+      <li><strong>Data-driven balancing.</strong> A bot plays every level and measures its length and difficulty.</li>
+      <li><strong>Player feedback.</strong> Playtest notes turned into changes, like a softer first Hard level.</li>
+      <li><strong>Safe for all ages.</strong> Age screen and parental gate for younger players.</li>
     </ul>
     <div class="tools">
-      <span>Unity 6</span><span>C#</span><span>Xcode</span><span>Python</span><span>Excel</span><span>GitHub</span><span>Claude Code</span>
+      <span>Unity</span><span>C#</span><span>Xcode</span><span>Python</span><span>Excel</span><span>Claude Code</span>
     </div>
   </div>
 </section>
