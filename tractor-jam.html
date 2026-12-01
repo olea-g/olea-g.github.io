@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tractor Jam: Oli's Farm</title>
+<meta name="description" content="Tractor Jam: Oli's Farm is a casual puzzle game for iPhone. Park the tractors in the right order and fill their crates with fruit from the belt.">
+<meta property="og:title" content="Tractor Jam: Oli's Farm">
+<meta property="og:description" content="Park the tractors, fill their crates with fruit, clear the field. A casual puzzle game for iPhone by Olea Games.">
+<meta property="og:image" content="https://olea-g.github.io/img/home.jpg">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://olea-g.github.io/tractor-jam.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #bfe3f5;
+    --sky-deep: #8fcbe9;
+    --grass: #6fb43f;
+    --grass-deep: #3f8a2a;
+    --cream: #fff8ea;
+    --paper: #fdf1d8;
+    --wood: #6b4425;
+    --wood-deep: #3b2410;
+    --ink: #3b2410;
+    --muted: #7a5634;
+    --gold: #f5b72a;
+    --red: #d8442f;
+    --purple: #7b3fb5;
+    --green: #3a9a2f;
+    --line: #ecd8ae;
+    --shadow: 0 10px 30px rgba(59, 36, 16, .16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --sky: #1d3a4d; --sky-deep: #152b3a; --grass: #2f5e22; --grass-deep: #1f4317;
+      --cream: #22180f; --paper: #2d2014; --ink: #f6e9cc; --muted: #d9bf93; --line: #4a3520;
+      --wood: #d9bf93; --wood-deep: #f6e9cc; --green: #6cc85e; --shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --sky: #1d3a4d; --sky-deep: #152b3a; --grass: #2f5e22; --grass-deep: #1f4317;
+    --cream: #22180f; --paper: #2d2014; --ink: #f6e9cc; --muted: #d9bf93; --line: #4a3520;
+    --wood: #d9bf93; --wood-deep: #f6e9cc; --green: #6cc85e; --shadow: 0 10px 30px rgba(0, 0, 0, .4);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 17px/1.6 "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display { font-family: "Paytone One", "Nunito", sans-serif; font-weight: 400; letter-spacing: .01em; }
+  a { color: var(--green); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 70% at 50% 120%, var(--grass) 0 48%, transparent 49%),
+      linear-gradient(180deg, var(--sky) 0%, var(--sky-deep) 100%);
+    padding: 40px 0 0;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .brand img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  .brand span { font-weight: 800; color: var(--wood-deep); letter-spacing: .02em; }
+  .hero-copy { padding-bottom: 72px; }
+  .app-row { display: flex; align-items: center; gap: 18px; }
+  .app-row img { width: 96px; height: 96px; border-radius: 22px; box-shadow: var(--shadow); flex: none; }
+  .hero h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1; color: #fff; text-shadow: 0 3px 0 var(--wood), 0 6px 14px rgba(59,36,16,.3); }
+  .hero .genre { margin: 6px 0 0; font-weight: 800; color: var(--wood-deep); }
+  .tagline { font-size: clamp(1.15rem, 2.6vw, 1.4rem); font-weight: 700; color: var(--wood-deep); margin: 22px 0 18px; max-width: 32ch; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--paper); color: var(--ink); border: 2px solid var(--line); border-radius: 999px; padding: 5px 13px; font-weight: 700; font-size: .92rem; }
+  .pill.soon { background: var(--wood-deep); color: #fff8ea; border-color: var(--wood-deep); }
+  :root[data-theme="dark"] .pill.soon { color: #22180f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pill.soon { color: #22180f; } }
+  .mascot { align-self: end; justify-self: center; width: min(100%, 360px); display: block; filter: drop-shadow(0 12px 18px rgba(59,36,16,.28)); }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-weight: 800; font-size: .8rem; color: var(--muted); margin: 0 0 6px; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 12px; color: var(--ink); }
+  .lead { color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
+
+  /* Screenshots */
+  .shots-band { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shots {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(200px, 1fr);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px 4px 18px;
+    margin: 0 -4px;
+  }
+  .shot { scroll-snap-align: start; margin: 0; }
+  .phone {
+    border-radius: 30px;
+    padding: 8px;
+    background: #1d1410;
+    box-shadow: var(--shadow);
+  }
+  .phone img { display: block; width: 100%; aspect-ratio: 1290 / 2796; object-fit: cover; border-radius: 23px; background: #2b1e12; }
+  .shot figcaption { margin-top: 12px; font-weight: 700; font-size: .95rem; text-align: center; color: var(--ink); }
+  .shot figcaption small { display: block; font-weight: 600; color: var(--muted); font-size: .85rem; }
+
+  /* How to play */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+  .step { background: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 18px; position: relative; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--gold); color: #3b2410; font-family: "Paytone One", sans-serif; font-size: 1.15rem;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,.15); margin-bottom: 10px;
+  }
+  .step h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .step p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature { border-radius: 18px; padding: 20px; background: var(--paper); border: 2px solid var(--line); }
+  .feature h3 { margin: 0 0 6px; font-size: 1.12rem; display: flex; align-items: center; gap: 10px; }
+  .feature p { margin: 0; color: var(--muted); font-size: .97rem; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: inset 0 -2px 0 rgba(0,0,0,.18); }
+  .fruits { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .fruits .dot { width: 20px; height: 20px; }
+  .badge { display: inline-block; border-radius: 8px; padding: 1px 8px; font-size: .8rem; font-weight: 800; color: #fff; vertical-align: 2px; }
+  .badge.hard { background: var(--red); }
+  .badge.vhard { background: var(--purple); }
+
+  /* Behind the game */
+  .behind { background: var(--wood-deep); color: #fff8ea; }
+  :root[data-theme="dark"] .behind { background: #120c07; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .behind { background: #120c07; } }
+  .behind h2 { color: #fff8ea; }
+  .behind .eyebrow { color: #e8c98f; }
+  .behind .lead { color: #e9d6b3; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 34px; }
+  .stat { border: 1px solid rgba(255,248,234,.18); border-radius: 16px; padding: 16px 18px; background: rgba(255,248,234,.05); }
+  .stat b { display: block; font-family: "Paytone One", sans-serif; font-weight: 400; font-size: 2rem; line-height: 1.1; color: var(--gold); }
+  .stat span { font-size: .92rem; color: #e9d6b3; }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 32px; margin: 0; padding: 0; list-style: none; }
+  .notes li { padding-left: 18px; position: relative; color: #f3e4c6; }
+  .notes li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--grass); }
+  .notes strong { color: #fff8ea; }
+  .tools { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools span { border: 1px solid rgba(255,248,234,.25); border-radius: 999px; padding: 4px 12px; font-size: .88rem; font-weight: 700; color: #f3e4c6; }
+
+  footer { padding: 32px 0 44px; color: var(--muted); font-size: .92rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; }
+  footer nav { display: flex; gap: 18px; }
+  footer a { font-weight: 700; text-decoration: none; }
+
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .notes { grid-template-columns: 1fr; }
+    .shots { grid-auto-columns: 46%; }
+  }
+  @media (max-width: 620px) {
+    .hero { padding-top: 24px; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-copy { padding-bottom: 8px; }
+    .mascot { width: 230px; }
+    .app-row img { width: 72px; height: 72px; border-radius: 17px; }
+    section { padding: 48px 0; }
+    .steps, .features, .notes, .stats { grid-template-columns: 1fr; }
+    .shots { grid-auto-columns: 70%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="brand"><span>OLEA GAMES</span></div>
+      <div class="app-row">
+        <img src="icon.png" alt="Tractor Jam app icon">
+        <div>
+          <h1>Tractor Jam</h1>
+          <p class="genre">Oli's Farm · Puzzle · iPhone</p>
+        </div>
+      </div>
+      <p class="tagline">Park the tractors, fill their crates with fruit from the belt and clear the field.</p>
+      <div class="pills">
+        <span class="pill soon">Coming soon to the App Store</span>
+        <span class="pill">Casual puzzle</span>
+        <span class="pill">English · Türkçe</span>
+      </div>
+    </div>
+    <img class="mascot" src="img/mascot.png" alt="Grandpa Oli, the farmer mascot of Tractor Jam">
+  </div>
+</header>
+
+<section class="shots-band" id="screenshots">
+  <div class="wrap">
+    <p class="eyebrow">Screenshots</p>
+    <h2>A look inside the farm</h2>
+    <div class="shots">
+      <figure class="shot">
+        <div class="phone"><img src="img/home.jpg" alt="Home screen with the farm and the Play button" loading="lazy"></div>
+        <figcaption>Grandpa Oli's farm<small>Home screen</small></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img src="img/play1.jpg" alt="A level in progress: tractors on the field, fruit on the belt" loading="lazy"></div>
+        <figcaption>Park the tractors<small>Core gameplay</small></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img src="img/hard.jpg" alt="A Very Hard level with a purple frame and a packed field" loading="lazy"></div>
+        <figcaption>Very Hard levels<small>Difficulty spikes</small></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img src="img/win.jpg" alt="Level complete popup with a gold star and coin rewards" loading="lazy"></div>
+        <figcaption>Clear the field, earn coins<small>Level complete</small></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img src="img/cup.jpg" alt="Weekly Farm Cup leaderboard with prizes for the top three" loading="lazy"></div>
+        <figcaption>The weekly Farm Cup<small>Leaderboard</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">How to play</p>
+    <h2>Easy to learn, tricky to master</h2>
+    <p class="lead">Every level is a packed field of tractors. Fruit travels around a conveyor belt, and each tractor waits for its own color.</p>
+    <div class="steps">
+      <div class="step"><h3>Tap</h3><p>Tap a tractor with a clear path and it drives to the parking area.</p></div>
+      <div class="step"><h3>Fill</h3><p>Fruit of the same color jumps from the belt into its crates.</p></div>
+      <div class="step"><h3>Clear</h3><p>Full tractors drive off the field. Clear them all to win the level.</p></div>
+      <div class="step"><h3>Plan</h3><p>There are only four parking spots. Fill them with the wrong colors and the farm gets stuck.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2>What's on the farm</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>9 fruit colors</h3>
+        <p>Apples, lemons, blueberries, grapes, oranges and green apples, joined later by dragon fruit, coconuts and black olives.</p>
+        <div class="fruits" aria-hidden="true">
+          <span class="dot" style="background:#e23b2e"></span><span class="dot" style="background:#f4cf2c"></span><span class="dot" style="background:#2f6fd8"></span>
+          <span class="dot" style="background:#8a3fc0"></span><span class="dot" style="background:#f2862a"></span><span class="dot" style="background:#5cbf3a"></span>
+          <span class="dot" style="background:#ec5aa0"></span><span class="dot" style="background:#8a5a32"></span><span class="dot" style="background:#2a2a2a"></span>
+        </div>
+      </div>
+      <div class="feature">
+        <h3>100 hand-tuned levels</h3>
+        <p>A gentle start, then <span class="badge hard">Hard</span> and <span class="badge vhard">Very Hard</span> levels with easier breather levels around them.</p>
+      </div>
+      <div class="feature">
+        <h3>Three boosters</h3>
+        <p><strong>VIP</strong> sends any tractor, even a blocked one, to a special spot. <strong>Shuffle</strong> mixes the tractor colors and <strong>Fill</strong> loads fruit straight into parked tractors.</p>
+      </div>
+      <div class="feature">
+        <h3>Weekly Farm Cup</h3>
+        <p>Win levels to earn trophies. The cup resets every Monday and the top three take home prizes.</p>
+      </div>
+      <div class="feature">
+        <h3>Hold to speed up</h3>
+        <p>Press and hold anywhere to make the belt run faster, for the impatient farmer.</p>
+      </div>
+      <div class="feature">
+        <h3>Play anywhere</h3>
+        <p>Works offline. Cute avatars and frames to unlock, plus cheerful country music.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="behind" id="behind">
+  <div class="wrap">
+    <p class="eyebrow">Behind the game</p>
+    <h2>A solo project</h2>
+    <p class="lead">Tractor Jam was designed and produced from concept to a working iOS build by a one-person studio, with every decision guided by playtests and measured data.</p>
+    <div class="stats">
+      <div class="stat"><b>100</b><span>levels on a designed difficulty curve</span></div>
+      <div class="stat"><b>1.5–2.5</b><span>minutes per level, measured by a playtest bot</span></div>
+      <div class="stat"><b>2</b><span>languages, English and Turkish</span></div>
+    </div>
+    <ul class="notes">
+      <li><strong>Data-driven balancing.</strong> A bot plays every level and measures its length and difficulty.</li>
+      <li><strong>Player feedback.</strong> Playtest notes turned into changes, like a softer first Hard level.</li>
+      <li><strong>Safe for all ages.</strong> Age screen and parental gate for younger players.</li>
+    </ul>
+    <div class="tools">
+      <span>Unity</span><span>C#</span><span>Xcode</span><span>Python</span><span>Excel</span><span>Claude Code</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Olea Games</span>
+    <nav>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
